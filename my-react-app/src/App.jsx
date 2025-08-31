@@ -28,18 +28,18 @@ function App() {
   useEffect(() => {
     const getSongs = async () => {
       try {
-        const data = await fetch('https://itunes.apple.com/search?term=12&entity=song&limit=12')
+        const data = await fetch(`https://itunes.apple.com/search?term=${search}&entity=song&limit=12`)
           .then((res) => res.json())
         setSongs(data.results)
       } catch (error) {
-        setError(error)
+        setError(error.message)
       } finally {
         setLoading(false)
       }
     }
     getSongs()
-  }, [])
-  
+  }, [search])
+
   if (error) return <p>Hay un error: {error}</p>
   if (loading) return <p>Cargando...</p>
 
